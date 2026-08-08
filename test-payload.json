@@ -1,0 +1,12 @@
+{
+    "firstName": "",
+    "lastName": "Arepalli",
+    "email": "raghu1.arepalli@example.com",
+    "phone": "9876543210",
+    "salary": "95000",
+    "hireDate": "2024-08-03",
+    "status": "ACTIVE",
+    "department": {
+        "departmentId": 3
+    }
+}

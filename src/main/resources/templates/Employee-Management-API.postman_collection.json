@@ -1,0 +1,72 @@
+{
+  "info": {
+    "_postman_id": "2f25f1db-0f32-47ac-aa87-2fbead7ee3c7",
+    "name": "Employee Management API",
+    "description": "Sample requests for the Employee Management API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8083/api/v1"
+    },
+    {
+      "key": "employeeId",
+      "value": "1"
+    },
+    {
+      "key": "departmentId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Ravi\",\n  \"lastName\": \"Kumar\",\n  \"email\": \"ravi.kumar@example.com\",\n  \"phone\": \"9876543210\",\n  \"salary\": \"60000\",\n  \"hireDate\": \"2026-08-08\",\n  \"status\": true,\n  \"department\": {\n    \"departmentId\": {{departmentId}}\n  }\n}"
+        },
+        "url": "{{baseUrl}}/add/employee"
+      }
+    },
+    {
+      "name": "Get Active Employee by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/employees/{{employeeId}}"
+      }
+    },
+    {
+      "name": "Update Employee",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Ravi\",\n  \"lastName\": \"Kumar\",\n  \"email\": \"ravi.kumar@example.com\",\n  \"phone\": \"9876543210\",\n  \"salary\": \"65000\",\n  \"hireDate\": \"2026-08-08\",\n  \"status\": true,\n  \"department\": {\n    \"departmentId\": {{departmentId}}\n  }\n}"
+        },
+        "url": "{{baseUrl}}/update/employee/{{employeeId}}"
+      }
+    },
+    {
+      "name": "Delete Employee (soft delete)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/delete/employee/{{employeeId}}"
+      }
+    }
+  ]
+}
